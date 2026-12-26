@@ -86,7 +86,8 @@ export class ProductService {
     setClauses.push(`updated_at = NOW()`);
     values.push(id);
 
-    const rows: Product[] =
+    // For UPDATE, TypeORM returns [rows, affectedCount] instead of just the rows.
+    const [rows]: [Product[], number] =
       await this.tenantConnection.withConnection((manager) =>
         manager.query(
           `UPDATE products

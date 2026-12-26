@@ -50,6 +50,18 @@ describeWithDatabase('Products API (e2e, real PostgreSQL)', () => {
     }
   });
 
+  it('PATCH /products/:id returns the updated product', async () => {
+    const created = await send('post', '/products')
+      .send({ name: 'Widget', price: 9.99 })
+      .expect(201);
+
+    const updated = await send('patch', `/products/${created.body.id}`)
+      .send({ name: 'Gadget' })
+      .expect(200);
+
+    expect(updated.body).toMatchObject({ id: created.body.id, name: 'Gadget' });
+  });
+
   it('keeps answering after more requests than the pool has connections', async () => {
     for (let i = 0; i < 15; i++) {
       await send('get', '/products').expect(200);
