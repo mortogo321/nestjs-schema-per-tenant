@@ -1,4 +1,6 @@
 version: 2
+# Groups take minor and patch updates only; each major gets its own PR, so one breaking upgrade
+# cannot block the rest.
 updates:
   - package-ecosystem: bun
     directory: /
@@ -15,6 +17,7 @@ updates:
     groups:
       bun:
         patterns: ["*"]
+        update-types: [minor, patch]
   - package-ecosystem: docker
     directory: /
     schedule:
@@ -22,6 +25,7 @@ updates:
     groups:
       docker:
         patterns: ["*"]
+        update-types: [minor, patch]
   - package-ecosystem: docker-compose
     directory: /
     schedule:
@@ -33,6 +37,7 @@ updates:
     groups:
       docker-compose:
         patterns: ["*"]
+        update-types: [minor, patch]
   - package-ecosystem: github-actions
     directory: /
     schedule:
@@ -40,3 +45,4 @@ updates:
     groups:
       github-actions:
         patterns: ["*"]
+        update-types: [minor, patch]
