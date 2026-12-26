@@ -63,7 +63,7 @@ A proof-of-concept demonstrating PostgreSQL **schema-per-tenant** isolation with
 2. `TenantMiddleware` resolves the tenant from `public.tenants`
 3. PostgreSQL `search_path` is set to the tenant's schema
 4. `AsyncLocalStorage` stores the tenant context for the request lifecycle
-5. `TenantConnectionProvider` returns a scoped `EntityManager` that operates within the tenant schema
+5. `TenantConnectionProvider` runs queries on a connection scoped to the tenant schema, then returns it to the pool
 6. Complete schema isolation -- Tenant A cannot see Tenant B's data
 
 ## Multi-Tenancy Strategy Comparison
