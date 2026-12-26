@@ -99,7 +99,7 @@ describe('ProductService', () => {
       // First call is findOne (verify exists), second call is the UPDATE
       mockEntityManager.query
         .mockResolvedValueOnce([existing]) // findOne check
-        .mockResolvedValueOnce([updated]); // update query
+        .mockResolvedValueOnce([[updated], 1]); // update query: [rows, affectedCount]
 
       const result = await service.update('p1', { name: 'New Name' });
 
