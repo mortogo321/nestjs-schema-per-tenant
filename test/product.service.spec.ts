@@ -11,7 +11,7 @@ describe('ProductService', () => {
   };
 
   const mockTenantConnection = {
-    getEntityManager: jest.fn().mockResolvedValue(mockEntityManager),
+    withConnection: jest.fn((callback) => callback(mockEntityManager)),
   };
 
   beforeEach(async () => {
@@ -28,7 +28,6 @@ describe('ProductService', () => {
     service = module.get<ProductService>(ProductService);
 
     jest.clearAllMocks();
-    mockTenantConnection.getEntityManager.mockResolvedValue(mockEntityManager);
   });
 
   describe('findAll', () => {
@@ -42,7 +41,7 @@ describe('ProductService', () => {
       const result = await service.findAll();
 
       expect(result).toEqual(products);
-      expect(mockTenantConnection.getEntityManager).toHaveBeenCalled();
+      expect(mockTenantConnection.withConnection).toHaveBeenCalled();
       expect(mockEntityManager.query).toHaveBeenCalledWith(
         expect.stringContaining('SELECT'),
       );
