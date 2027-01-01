@@ -217,6 +217,7 @@ scripts/
 - **Raw SQL for tenant tables**: product tables live in dynamic schemas that TypeORM's entity system cannot discover at compile time, so parameterized raw queries are used instead
 - **Transactional schema creation**: tenant provisioning (CREATE SCHEMA + table creation + registry insert) runs in a single transaction to prevent orphaned schemas
 - **Middleware exclusion**: tenant management endpoints are excluded from the tenant middleware since they operate on the public schema
+- **Held versions**: NestJS stays on 11 because 12 is ESM-only, TypeScript on 6 because the Nest CLI does not support 7 yet, and PostgreSQL on 18, the version CI tests against, because a new major needs a data migration
 
 ## License
 
